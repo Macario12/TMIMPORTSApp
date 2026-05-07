@@ -1,0 +1,22 @@
+query AllCarListings @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+      carListings {
+        id
+        make
+        model
+        year
+        price
+        mileage
+        condition
+        location
+        createdAt
+        description
+        engineType
+        transmission
+        color
+        seller {
+          id
+          displayName
+          email
+        }
+      }
+    }

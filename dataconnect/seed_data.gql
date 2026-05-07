@@ -1,0 +1,73 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This operation is for seeding demo data and can be exposed to all logged in users.") {
+  user1: user_insert(data: {
+    id: "e0a6d5c7-1d2a-4f8e-8c3b-5a9f0d1c2b3a",
+    displayName: "Alice Smith",
+    email: "alice.smith@example.com",
+    createdAt: "2023-01-15T10:00:00Z",
+    phoneNumber: "+15551234567",
+    location: "New York, USA"
+  })
+  user2: user_insert(data: {
+    id: "f1b8a7d9-3e4c-4a5b-6d7f-8e9a0b1c2d3f",
+    displayName: "Bob Johnson",
+    email: "bob.johnson@example.com",
+    createdAt: "2023-02-20T11:30:00Z",
+    location: "Los Angeles, USA"
+  })
+  carListing1: carListing_insert(data: {
+    id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    make: "Toyota",
+    model: "Camry",
+    year: 2020,
+    price: 25000.00,
+    mileage: 30000,
+    condition: "Used",
+    location: "New York, USA",
+    createdAt: "2023-03-01T14:00:00Z",
+    description: "Well-maintained sedan, great for commuting.",
+    engineType: "Gasoline",
+    transmission: "Automatic",
+    color: "Silver",
+    sellerId: "e0a6d5c7-1d2a-4f8e-8c3b-5a9f0d1c2b3a"
+  })
+  carListing2: carListing_insert(data: {
+    id: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+    make: "Honda",
+    model: "CR-V",
+    year: 2022,
+    price: 32000.00,
+    mileage: 15000,
+    condition: "Used",
+    location: "Los Angeles, USA",
+    createdAt: "2023-03-10T09:00:00Z",
+    description: "Spacious SUV, perfect for families.",
+    engineType: "Hybrid",
+    transmission: "Automatic",
+    color: "White",
+    sellerId: "f1b8a7d9-3e4c-4a5b-6d7f-8e9a0b1c2d3f"
+  })
+  carImage1: carImage_insert(data: {
+    imageUrl: "https://example.com/car1_front.jpg",
+    uploadOrder: 1,
+    caption: "Front view",
+    carListingId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  })
+  carImage2: carImage_insert(data: {
+    imageUrl: "https://example.com/car1_interior.jpg",
+    uploadOrder: 2,
+    caption: "Interior shot",
+    carListingId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  })
+  favoriteListing1: favoriteListing_insert(data: {
+    userId: "e0a6d5c7-1d2a-4f8e-8c3b-5a9f0d1c2b3a",
+    carListingId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+    createdAt: "2023-04-01T16:00:00Z"
+  })
+  message1: message_insert(data: {
+    content: "Is this car still available?",
+    sentAt: "2023-05-01T09:00:00Z",
+    senderId: "e0a6d5c7-1d2a-4f8e-8c3b-5a9f0d1c2b3a",
+    receiverId: "f1b8a7d9-3e4c-4a5b-6d7f-8e9a0b1c2d3f",
+    carListingId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0"
+  })
+}

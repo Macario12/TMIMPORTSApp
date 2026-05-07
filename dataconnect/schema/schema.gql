@@ -1,0 +1,46 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  photoUrl: String
+  phoneNumber: String
+  location: String
+}
+
+type CarListing @table {
+  make: String!
+  model: String!
+  year: Int!
+  price: Float!
+  mileage: Int!
+  condition: String!
+  location: String!
+  createdAt: Timestamp!
+  description: String
+  engineType: String
+  transmission: String
+  color: String
+  seller: User
+}
+
+type CarImage @table {
+  imageUrl: String!
+  uploadOrder: Int!
+  caption: String
+  carListing: CarListing
+}
+
+type FavoriteListing @table(key: ["user", "carListing"]) {
+  createdAt: Timestamp!
+  user: User!
+  carListing: CarListing!
+}
+
+type Message @table {
+  content: String!
+  sentAt: Timestamp!
+  readAt: Timestamp
+  sender: User!
+  receiver: User!
+  carListing: CarListing
+}
